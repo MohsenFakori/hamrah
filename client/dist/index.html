@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a1628" />
+  <meta name="description" content="همراه مالی — همراه ساده‌ی رشد مالی؛ آفلاین‌محور و کاملاً فارسی" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <title>همراه مالی — همراه ساده‌ی رشد مالی</title>
+  <script type="module" crossorigin src="./assets/index-m6We5LJ6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ARahLD2Q.css">
+</head>
+<body>
+  <noscript>
+    <div style="padding:24px;font-family:system-ui;color:#fff;background:#0a1628;min-height:100vh;text-align:center">
+      این اپلیکیشن به جاوااسکریپت نیاز دارد. لطفاً جاوااسکریپت مرورگر را فعال کنید.
+    </div>
+  </noscript>
+  <script>
+    // ثبت سرویس‌ورکر فقط روی http/https (فاز ۱۶)؛ روی file:// بی‌اثر است
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

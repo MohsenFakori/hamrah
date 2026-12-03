@@ -1,0 +1,28 @@
+{
+  "name": "همراه مالی — همراه ساده‌ی رشد مالی",
+  "short_name": "همراه مالی",
+  "description": "جایگاه مالی‌ات را روشن کن و همیشه فقط یک قدم مهم بعدی داشته باش. آفلاین‌محور و کاملاً فارسی.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a1628",
+  "theme_color": "#0a1628",
+  "categories": ["finance", "productivity", "education"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
