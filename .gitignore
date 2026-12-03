@@ -1,0 +1,39 @@
+# Dependencies
+**/node_modules/
+**/vendor/
+
+# Build output
+/client/dist/
+/server/public/build/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# IDE and editor settings
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# Laravel generated files
+/server/bootstrap/cache/*
+!/server/bootstrap/cache/.gitignore
+/server/storage/*.key
+/server/storage/framework/cache/data/*
+/server/storage/framework/sessions/*
+/server/storage/framework/views/*
+/server/storage/logs/*

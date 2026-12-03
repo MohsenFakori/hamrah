@@ -1,63 +1,87 @@
-# «همراه مالی» — پروژه‌ی کامل طبق سند PRD (نسخه ۱٫۰)
+# همراه مالی
 
-وب‌اپ فارسی آفلاین‌محور مدیریت مالی شخصی — **کلاینت Vite + Tailwind CSS v4 + JavaScript خالص (ES Modules)** و **سرور PHP 8.3 + Laravel 11 + MySQL 8** — دقیقاً طبق پشته‌ی تعیین‌شده در سند الزامات محصول. هر ۱۶ فاز پیاده شده است.
+وب‌اپ فارسی مدیریت مالی شخصی با معماری آفلاین‌محور:
 
-## ساختار بسته
+- **Client:** JavaScript خالص (ES Modules)، Vite 6 و Tailwind CSS v4
+- **Server:** کد API مبتنی بر Laravel 11، PHP 8.3 و MySQL 8
+- **Demo:** فایل مستقل `hamrah-mali.html`
+
+## ساختار مخزن
 
 ```
-hamrah-mali-app/
-├── client/          ← کلاینت واقعی Vite (اجرا/بیلد/تست‌شده در همین تحویل)
-│   ├── index.html   ‎  (RTL + manifest + آیکون‌ها + ثبت سرویس‌ورکر)
-│   ├── src/         ‎  (ui / features / domain / data — طبق STD-1.1)
-│   ├── public/      ‎  (manifest.webmanifest + sw.js + آیکون‌ها — فاز ۱۶)
-│   └── dist/        ‎  (بیلد آماده‌ی استقرار)
-├── server/          ← کد کامل Laravel (API طبق OpenAPI)
-│   ├── app/         ‎  (Models ×54، Controllers API، SyncService، OtpService، Middleware)
-│   ├── routes/api.php
-│   └── database/    ‎  (migrations ×۴ با ۷۰+ جدول طبق ERD، seeders شامل ContentSeeder)
-├── hamrah-mali.html ← نسخه‌ی تک‌فایل دمو (بدون نیاز به نصب؛ سرور ماک داخل همان فایل)
+hamrah/
+├── client/       # اپلیکیشن فرانت‌اند
+├── server/       # کدهای API، مدل‌ها، مهاجرت‌ها و Seederها
+├── hamrah-mali.html
 └── README.md
 ```
 
-## اجرای کلاینت (۲ گام)
+پوشه‌های وابستگی، خروجی Build و تنظیمات IDE در Git نگهداری نمی‌شوند. فایل‌های لازم برای نصب وابستگی‌ها مانند `client/package-lock.json` در مخزن باقی می‌مانند.
+
+## پیش‌نیاز اجرای کلاینت
+
+- Node.js نسخه 18 یا بالاتر (ترجیحاً نسخه LTS)
+- npm
+
+## اجرای محلی کلاینت
+
+ابتدا مخزن را دریافت کنید:
 
 ```bash
-cd client
+git clone https://github.com/MohsenFakori/hamrah.git
+cd hamrah/client
+```
+
+سپس وابستگی‌ها را نصب و برنامه را اجرا کنید:
+
+```bash
 npm install
-npm run dev          # http://localhost:5173
-npm run build        # خروجی در dist/ (JS ~100KB gzip — بودجه‌ی STD-6.9)
+npm run dev
 ```
 
-- بدون سرور هم کامل اجرا می‌شود: `data/remote.js` اگر `/api/v1` در دسترس نباشد، خودکار به سرور ماک برمی‌گردد (آفلاین‌اول — STD-1.2/4.1)؛ پس تجربه‌ی دمو بی‌وقفه است.
-- برای اتصال به سرور واقعی: `API_TARGET=http://localhost:8000 npm run dev` یا `VITE_API_BASE` در `.env`.
+آدرس محلی که Vite نمایش می‌دهد معمولاً این است:
 
-## اجرای سرور (روی هاست PHP)
+```
+http://localhost:5173
+```
+
+برای ساخت نسخه نهایی:
 
 ```bash
-composer create-project laravel/laravel hamrah-mali-server "^11"
-cd hamrah-mali-server && composer require laravel/sanctum spatie/laravel-permission
-cp -r ../server/app/* app/ && cp ../server/routes/* routes/ && cp -r ../server/database/* database/
-php artisan key:generate && php artisan migrate --seed
-php artisan serve --port=8000
+npm run build
 ```
 
-ادمین seed شده: `owner@hamrah-mali.ir` (رمز اولیه در `SuperAdminSeeder` — همان لحظه عوض کنید).
+خروجی Build در `client/dist/` ساخته می‌شود و عمداً در Git قرار نمی‌گیرد.
 
-## تست‌ها
+### اجرای کلاینت بدون سرور
 
-```bash
-node --test tests/          # ۶۶ تست واحد (موتور هرم طلایی، HLC، ادغام، قفل نرم، پیامک…)
-cd client && npm run build  # بیلد سبز
+کلاینت برای اجرای اولیه به سرور Laravel نیاز ندارد؛ لایه داده در صورت در دسترس نبودن API از سرور Mock محلی استفاده می‌کند. بنابراین برای مشاهده و کار با نسخه فعلی، همان مراحل نصب و اجرای کلاینت کافی است.
+
+## راه‌اندازی API و دیتابیس
+
+کدهای پوشه `server/` شامل بخش‌های اختصاصی پروژه هستند، نه یک نصب کامل و مستقل Laravel. برای راه‌اندازی API باید ابتدا یک پروژه Laravel 11 ایجاد و سپس فایل‌های این پوشه را مطابق راهنمای زیر به آن منتقل کنید.
+
+راهنمای نصب سرور در فایل [server/README.md](server/README.md) قرار دارد.
+
+پیش‌نیازهای سرور:
+- PHP 8.3 یا بالاتر و Composer
+- MySQL 8
+- افزونه‌های PHP موردنیاز Laravel
+
+پس از آماده شدن API، برای اجرای Vite با پراکسی به سرور محلی، در PowerShell و پیش از اجرای Vite مقدار مقصد را تنظیم کنید:
+
+```powershell
+$env:API_TARGET = "http://127.0.0.1:8000"
+npm run dev
 ```
 
-## مستندات (در download/docs/)
+## فایل دمو مستقل
 
-`openapi.yaml` (قرارداد کامل API) · `erd.md` (ERD و دیکشنری داده) · `adr.md` · `sync-protocol.md` · `parameters.md` (جدول ۵٫۸) · `content-briefs.md`
+فایل `hamrah-mali.html` نسخه‌ی تک‌فایل دمو است و برای مشاهده‌ی آن می‌توان فایل را مستقیماً در مرورگر باز کرد. توسعه‌ی اصلی از این پس در پوشه `client/` انجام می‌شود.
 
-## سناریوهای تأییدشده در مرورگر (Playwright)
+## نکات توسعه
 
-J1 ورود OTP → داشبورد · J2 بررسی دوره‌ای کامل · J3 درس→آزمون→باز شدن ابزار · هرم با «چرا؟» و داده‌ی ماک سارا/علی/مریم · پنل ادمین (پارامترها/CMS/تیکت/فروش) · همه‌ی مسیرها بدون خطای کنسول.
-
-## فاز ۱۶ (PWA)
-
-طبق سند، پس از تکمیل توسعه: manifest (`dir:rtl`/`lang:fa`/رنگ تم) + سرویس‌ورکر (cache-first پوسته + stale-while-revalidate + kill-switch `HEAD /api/v1/sw-kill` + بدون کش داده‌ی خصوصی) + آیکون‌ها — همگی در `client/public/` و در بیلد فعال.
+- فایل‌های `.env` و اطلاعات محرمانه را هرگز Commit نکنید؛ فقط فایل‌های نمونه مانند `.env.example` مجازند.
+- پوشه‌های `node_modules/`، `vendor/` و `dist/` را Commit نکنید.
+- فایل‌های Lock مانند `client/package-lock.json` را نگه دارید تا نصب وابستگی‌ها قابل تکرار باشد.
+- در حال حاضر پوشه تست‌های خودکار در مخزن وجود ندارد؛ اسکریپت تست پس از اضافه شدن تست‌ها باید تعریف شود.
